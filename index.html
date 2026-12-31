@@ -48,9 +48,9 @@ button{font-size:19px;background:var(--ink);color:var(--cream);border:0;border-r
 #tray{max-height:76%}#card{max-height:80%}
 #s2{justify-content:flex-start;padding-bottom:36px}
 #oven{max-width:min(380px,44vh);flex:none}#arrive{margin-top:max(64px,9vh);flex:none}
-#snack{opacity:0;transform:translateY(110px);transition:transform 1s ease-out,opacity .4s}
-#snack.up{opacity:1;transform:none}#snack.down{opacity:1;transform:translateY(36px)}
-#hole,#crumb{opacity:0;transition:opacity .2s}.bit #hole,.bit #crumb{opacity:1}
+#snack{opacity:0;transform:translateY(70px);transition:transform 1s ease-out,opacity .4s}
+#snack.up{opacity:1;transform:none}#snack.down{opacity:1;transform:translateY(26px)}
+#crumb{opacity:0;transition:opacity .2s}.bit #crumb{opacity:1}#bitten,.bit #whole{display:none}.bit #bitten{display:inline}
 #chef.chew{animation:chew .4s 3}@keyframes chew{50%{transform:translateY(5px)}}
 @media(prefers-reduced-motion:reduce){#chef.chew{animation:none}}
 #who{font-size:24px;text-align:center;width:78%;padding:14px;border:3px solid var(--ink);border-radius:30px;background:#fffdf8;color:var(--ink)}
@@ -92,8 +92,11 @@ button{font-size:19px;background:var(--ink);color:var(--cream);border:0;border-r
 <path d="M145 126q-3 22-9 30 14 12 28 0-6-8-9-30" fill="#e3a283"/><ellipse cx="147" cy="149" rx="5" ry="7" fill="#fbd8bd" opacity=".7"/>
 <g fill="#cfc6bc" stroke="#cfc6bc" stroke-width="5"><circle cx="94" cy="166" r="14"/><circle cx="206" cy="166" r="14"/><circle cx="99" cy="188" r="18"/><circle cx="201" cy="188" r="18"/><circle cx="115" cy="207" r="21"/><circle cx="185" cy="207" r="21"/><circle cx="137" cy="218" r="22"/><circle cx="163" cy="218" r="22"/><circle cx="150" cy="205" r="26"/></g><g fill="#fffefb"><circle cx="94" cy="166" r="14"/><circle cx="206" cy="166" r="14"/><circle cx="99" cy="188" r="18"/><circle cx="201" cy="188" r="18"/><circle cx="115" cy="207" r="21"/><circle cx="185" cy="207" r="21"/><circle cx="137" cy="218" r="22"/><circle cx="163" cy="218" r="22"/><circle cx="150" cy="205" r="26"/></g><path d="M127 172q23 27 46 0-23 7-46 0z" fill="#a8483c"/><g fill="#cfc6bc" stroke="#cfc6bc" stroke-width="5"><circle cx="108" cy="171" r="9"/><circle cx="121" cy="166" r="13"/><circle cx="137" cy="163" r="14"/><circle cx="163" cy="163" r="14"/><circle cx="179" cy="166" r="13"/><circle cx="192" cy="171" r="9"/></g><g fill="#fffefb"><circle cx="108" cy="171" r="9"/><circle cx="121" cy="166" r="13"/><circle cx="137" cy="163" r="14"/><circle cx="163" cy="163" r="14"/><circle cx="179" cy="166" r="13"/><circle cx="192" cy="171" r="9"/></g><path d="M96 79C55 72 55 22 100 30c9-34 90-34 100 0 45-8 45 42 4 49v19q-54-12-108 0z" fill="url(#wh)" stroke="#b8aea2"/>
 <path d="M118 82q-6-22-16-32M150 80V44M182 82q6-22 16-32" fill="none" stroke="#cdc4b8" stroke-width="3"/>
-<mask id="bm" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="330"><rect width="300" height="330" fill="#fff"/><g id="hole"><circle cx="137" cy="178" r="11"/><circle cx="152" cy="184" r="13"/><circle cx="167" cy="178" r="10"/></g></mask>
-<g id="snack"><g mask="url(#bm)"><use href="#cookie" x="108" y="172" width="84" height="70"/></g><circle cx="188" cy="232" r="17" fill="#ffd9bd" stroke="#b97a5e" stroke-width="3"/></g>
+<radialGradient id="bake" cx=".42" cy=".4" r=".62"><stop stop-color="#f7c465"/><stop offset=".65" stop-color="#d98f35"/><stop offset="1" stop-color="#9c5a1c"/></radialGradient>
+<g id="snack"><g id="whole"><path d="M150 176a42 42 0 1 1-.1 0Z" fill="url(#bake)" stroke="#6e3a14" stroke-width="4" stroke-linejoin="round"/></g><g id="bitten"><path d="M174 184A42 42 0 1 1 126 184Q135 198 142 189Q150 207 159 189Q168 197 174 184Z" fill="url(#bake)" stroke="#6e3a14" stroke-width="4" stroke-linejoin="round"/></g><g fill="#4a2410"><ellipse cx="128" cy="208" rx="7" ry="5.6" transform="rotate(20 128 208)"/><ellipse cx="166" cy="212" rx="8" ry="6.4" transform="rotate(-25 166 212)"/><ellipse cx="143" cy="229" rx="6.5" ry="5.2" transform="rotate(0 143 229)"/><ellipse cx="175" cy="232" rx="5.5" ry="4.4" transform="rotate(30 175 232)"/><ellipse cx="122" cy="234" rx="6" ry="4.8" transform="rotate(-15 122 234)"/><ellipse cx="153" cy="249" rx="7" ry="5.6" transform="rotate(15 153 249)"/></g>
+<path d="M135 219l9 5 8-4M158 236l8 5M132 245l9-2" fill="none" stroke="#8a4a18" stroke-width="2" stroke-linecap="round"/>
+<path d="M119 217q4-14 16-18" fill="none" stroke="#ffe3a0" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+<g fill="#ffd9bd" stroke="#b97a5e" stroke-width="3"><circle cx="108" cy="240" r="15"/><circle cx="192" cy="240" r="15"/></g></g>
 <g id="crumb" fill="#d8943c"><circle cx="112" cy="190" r="4"/><circle cx="102" cy="208" r="3"/><circle cx="190" cy="188" r="3.5"/><circle cx="200" cy="204" r="2.5"/><circle cx="122" cy="220" r="2.5"/></g>
 </svg>
 </div>
@@ -167,7 +170,7 @@ async function start(){
  await wait(2200);$('snack').classList.add('up');
  await wait(1300);$('chef').classList.add('bit');
  await wait(250);$('snack').classList.replace('up','down');$('chef').classList.add('chew');
- await wait(1800);$('chefwrap').style.opacity=0;
+ await wait(2600);$('chefwrap').style.opacity=0;
  await wait(1300);$('door').classList.add('open');
  await wait(2300);$('arrive').classList.add('show');
  await wait(2800);$('arrive').classList.remove('show');await wait(1300);$('oven').classList.add('zoom');
