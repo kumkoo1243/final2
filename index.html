@@ -74,7 +74,7 @@ button{font-size:19px;background:var(--ink);color:var(--cream);border:0;border-r
 
 <section class="scene" id="s2">
 <div id="chefwrap">
-<div id="bubble" aria-live="polite"><p class="fade">올 한 해 수고 많았다네...</p><p class="fade">열심히 달려온 당신을 응원하는<br>KUMKOO가...</p></div>
+<div id="bubble" aria-live="polite"><p class="fade">올 한 해 수고 많았다네...</p><p class="fade">열심히 달려온 당신을 응원하는<br>쿠키매거진이...</p></div>
 <svg id="chef" viewBox="0 0 300 330" preserveAspectRatio="xMidYMax meet">
 <defs><radialGradient id="sk" cx=".45" cy=".38" r=".65"><stop stop-color="#f8d3b5"/><stop offset=".7" stop-color="#e0a887"/><stop offset="1" stop-color="#b97a5e"/></radialGradient>
 <linearGradient id="wh" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="#eee9e1"/><stop offset="1" stop-color="#bdb3a8"/></linearGradient>
@@ -213,28 +213,33 @@ function pig(x,cx,cy){
  const body=new Path2D();body.ellipse(48,8,112,76,0,0,7);x.fillStyle='#fff3df';x.fill(body);
  const rear=new Path2D();rear.ellipse(120,-8,68,95,.3,0,7);patch(body,rear,'#8a5533');
  const mid=new Path2D();mid.ellipse(25,-30,34,70,.2,0,7);patch(body,mid,'#e3a35c');line(body);
- oval(2,-66,25,17,'#8a5533',.5);oval(1,-64,16,10,'#f0b0a8',.5,false);
+ const far=new Path2D('M-44-66C-46-88-26-96-14-84C-6-76-14-66-26-64Z');x.fillStyle='#74452a';x.fill(far);line(far,2.5);
  const head=new Path2D('M-118 2C-116-36-80-74-30-72C16-70 36-36 32 4C28 46-8 62-50 58C-94 54-120 34-118 2Z');
  x.fillStyle='#e3a35c';x.fill(head);
  patch(head,new Path2D('M-130-12C-100-20-80-48-62-76L-44-76C-56-36-62-4-48 62L-130 62Z'),'#fff3df');line(head);
- oval(-14,-60,25,17,'#8a5533',-.45);oval(-15,-58,16,10,'#f0b0a8',-.45,false);
+ const ear=new Path2D('M-14-58C-10-84 20-94 34-78C46-64 36-40 18-38C6-40-6-48-14-58Z');x.fillStyle='#8a5533';x.fill(ear);line(ear,2.5);
+ x.fillStyle='#f0b0a8';x.fill(new Path2D('M-5-58C0-74 18-81 27-72C34-63 27-49 17-47C9-48 1-52-5-58Z'));
+ line(new Path2D('M1-58Q14-66 26-61'),1.5);
  oval(-50,-22,12,13,'#24140d',0,false);oval(-54,-27,4.5,4.5,'#fff',0,false);oval(-46,-17,2,2,'#fff',0,false);
  oval(-38,6,13,8,'rgba(240,130,115,.45)',0,false);
  oval(-110,-2,9,7,'#e58b85',-.3,false);line(new Path2D('M-111 3q0 10-7 12M-111 3q3 10 11 11'),2);
- line(new Path2D('M-98 10l-44-6M-97 17l-40 12M-86 8l26-2M-86 15l24 10'),1.5);
+ 
  const ck=new Path2D();ck.arc(-108,44,40,-1.15,4.29);ck.quadraticCurveTo(-112,18,-109,24);ck.quadraticCurveTo(-95,27,-92,8);
  x.fillStyle='#eeb052';x.fill(ck);x.save();x.clip(ck);x.strokeStyle='#ffe6a6';x.lineWidth=4;for(let k=-60;k<=60;k+=21){x.beginPath();x.moveTo(-148+k,4);x.lineTo(-68+k,84);x.moveTo(-68+k,4);x.lineTo(-148+k,84);x.stroke()}x.restore();line(ck);
+ x.strokeStyle='rgba(107,63,40,.75)';x.lineWidth=1.4;x.stroke(new Path2D('M-95 3Q-118-18-148-20M-93 8Q-120-3-153 0M-92 13Q-116 9-142 18M-82 5Q-68-4-52-3M-82 11Q-68 10-54 17'));
+ for(const [px,py] of [[-95,4],[-90,9],[-97,11]])oval(px,py,1.4,1.4,'#6b3f28',0,false);
  oval(-68,54,21,13,'#f4c2ae',-.3);oval(-112,82,21,12,'#f4c2ae',-.3);oval(94,80,30,12,'#f4c2ae');
  for(const [px,py,r] of [[-160,70,5],[-150,86,4],[-48,90,4]])oval(px,py,r,r,'#c9822f',0,false);
  x.restore();
 }
 async function draw([name,color,body]){
  const font=s=>`${s}px 'Jua', sans-serif`,hand=s=>`${s*.92}px Jua, sans-serif`;
- try{await Promise.race([Promise.all([document.fonts.load(font(60),`수고했어 ${user}!!`),document.fonts.load(font(50),'뽑아봐요 포춘쿠키'),document.fonts.load(hand(70),name+body+'당신은를뽑았습니다')]),wait(2500)])}catch(e){}
+ try{await Promise.race([Promise.all([document.fonts.load(font(60),`수고했어 ${user}!!`),document.fonts.load(font(50),'뽑아봐요 포춘쿠키 2027년도 쿠키매거진과 함께'),document.fonts.load(hand(70),name+body+'당신은를뽑았습니다')]),wait(2500)])}catch(e){}
  const c=document.createElement('canvas');c.width=1080;c.height=1500;const x=c.getContext('2d');
  x.fillStyle='#f6d9b8';x.fillRect(0,0,1080,1500);
  x.textAlign='center';x.fillStyle='#4a2a18';x.font=font(54);x.fillText('뽑아봐요 포춘쿠키',540,110);
- x.drawImage(baked,360,150,360,300);
+ x.font=font(42);x.fillText('2027년도 쿠키매거진과 함께❤️',540,178);
+ x.drawImage(baked,390,205,300,250);
  const dot=(px,py,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(px,py,r,0,7);x.fill()};
  for(const [px,py] of [[180,300],[900,300]]){dot(px,py,62,'#eeb052');dot(px-4,py-5,50,'#f8c96c');x.strokeStyle='#ffe6a6';x.lineWidth=7;x.beginPath();for(const k of [-20,4,28]){x.moveTo(px+k-24,py-28);x.lineTo(px+k+12,py+8);x.moveTo(px-k+24,py-28);x.lineTo(px-k-12,py+8)}x.stroke()}
  for(let i=0;i<11;i++){const py=520+i*85;dot(45,py,11,i%2?'#fff':'#ff9f7a');x.fillStyle=i%2?'#8fbfa0':'#ffc94d';x.fillRect(1024,py-11,22,22)}
